@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanal Cleaning Service - Professional and Reliable</title>
+    
+    <!-- FAVICON IMPLEMENTATION -->
+    <!-- Using the existing 'kanal_logo.svg' file for the favicon for high-quality display. -->
+    <link rel="icon" type="image/svg+xml" href="kanal_logo.svg">
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic components -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Configure Tailwind for Brand Colors and Font -->
+    <script>
+        // --- ASSET CONFIGURATION START ---
+        const assetConfig = {
+            // NOTE: Replace these placeholder URLs with your actual image paths and map URL.
+            logoImageSrc: "kanal_logo.svg",
+            heroImageSrc: "hero.jpg",
+            
+            // Google Maps Embed URL for Yerevan, Armenia
+            mapIframeSrc: "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3924.891822415872!2d44.458538008127846!3d40.18163001042561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sam!4v1760828102537!5m2!1sen!2sam",
+            
+            // NEW: Configurable images for services
+            serviceImageSrc: {
+                service1: 'water.png',
+                service2: 'ClogRemoval.png',
+                service3: 'diagnostic.png',
+                service4: 'sweeper.webp',
+                service5: 'ConstructionWaste.png',
+                service6: 'hero.jpg',
+            },
+
+            // Placeholder for Service Icons (Kept for reference, but images are now used)
+            serviceIcons: {
+                service1: 'droplet', // Water Removal
+                service2: 'wrench',  // Clog Removal
+                service3: 'search',  // Diagnostics
+                service4: 'bus',     // Street Sweeper
+                service5: 'trash-2', // Waste Removal
+                service6: 'pipe',    // Sewer Cleaning
+            }
+        };
+        // --- ASSET CONFIGURATION END ---
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // New Kanal Brand Colors derived from the logo
+                        'brand-primary': '#2F90B1', // Deep Teal/Blue (Main corporate color, used for buttons/accents)
+                        'brand-secondary': '#66C3E2', // Lighter Blue (Accent color)
+                        'brand-dark': '#1A1A1A',   // Very Dark Grey/Black (Text, dark backgrounds)
+                        'brand-light': '#F7F7F7',  // Off-White background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for smooth scrolling and general look */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+        .header-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Partner Logo Scrolling Animation */
+        .logo-slide {
+            display: flex;
+            animation: scroll-logos 30s linear infinite; /* Adjust time for speed */
+        }
+        .logo-track {
+            display: flex;
+            width: max-content; /* Critical for scrolling overflow */
+        }
+        .logo-item {
+            padding: 0 2rem;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Ensure logos are hidden off screen on mobile to prevent layout shifts */
+            min-width: 150px; 
+        }
+        @keyframes scroll-logos {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); } /* Scrolls one full set of logos */
+        }
+        /* Pause animation on hover */
+        .logo-track:hover .logo-slide {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark">
+
+    <!-- Language Translations Data - FULL LOGIC PRESERVED -->
+    <script>
+        const translations = {
+            'AM': {
+                lang_code: 'AM',
+                lang_name: 'Հայերեն',
+                site_title: 'Կանալ Մաքրման Ծառայություն',
+                nav_services: 'Ծառայություններ',
+                nav_equipment: 'Մեր Սարքավորումները', // Renamed from nav_truck
+                nav_about: 'Մեր Մասին',
+                nav_clients: 'Մեր Հաճախորդները', // Renamed from nav_partners
+                nav_contact: 'Կապ Մեզ Հետ',
+                hero_title: 'Մաքրություն՝ առանց սահմանների',
+                hero_subtitle: 'Վստահելի, Արագ և Բարձր Որակի Մաքրման Ծառայություններ',
+                hero_button: 'Ամրագրել Հիմա',
+                section_services_title: 'Մեր Հիմնական Ծառայությունները',
+                
+                // --- NEW SERVICES IMPLEMENTED ---
+                service1_title: 'Ջրահեռացում',
+                service1_desc: 'Գերհագեցած մեքենաների շնորհիվ իրականացնում ենք ջրահեռացման ծառայություն։',
+                // read_more: 'Կարդալ ավելին', // REMOVED
+
+                service2_title: 'Խցանումների բացում',
+                service2_desc: 'Խցանված կոյուղիների բացում։ Այս գերհզոր մեքենայի միջոցով կարելի է բացել ցանկացած տեսակի խցանում:',
+                
+                service3_title: 'Դիագնոստիկա',
+                service3_desc: 'Խցանման քանակը որոշվում է դիագնոստիկա սարքի միջոցով։',
+                
+                service4_title: 'Փոշեկուլ մեքենա',
+                service4_desc: 'Էլեկտրական փոշեկուլները նախատեսված են փողոցների, մայթերի մաքրման աշխատանքների համար:',
+                
+                service5_title: 'Շինարարական աղբի տեղափոխում',
+                service5_desc: 'Շինարարական աղբի հեռացումը այլևս խնդիր չէ։',
+
+                service6_title: 'Կոյուղագծերի և հորերի մաքրում',
+                service6_desc: 'Գերհագեցած փչող և քաշող մեքենաների շնորհիվ իրականացնում ենք կոյուղիների և հորերի մաքրում։',
+                // --- END NEW SERVICES ---
+
+                section_equipment_title: 'Մեր Մասնագիտացված Սարքավորումները', // Renamed from section_truck_title
+                // UPDATED TRANSLATION: Focused on sewer/pipe cleaning
+                equipment_desc: 'Մենք մասնագիտացած ենք կոյուղիների, խցանումների և հասանելի խողովակաշարերի մաքրման մեջ՝ օգտագործելով մասնագիտացված սարքավորումներ։ Մենք ունենք բարձրորակ մասնագիտացված տեխնիկա, հատուկ բեռնատարներ, դիագնոստիկ սարքավորումներ և շատ ավելին։', // Renamed from truck_desc
+                equipment_feature1: 'Գերհզոր Ջրային Ռեակտիվ Մաքրում', // High-Power Water Jet Cleaning
+                equipment_feature2: 'Խցանումների Դիագնոստիկա և Տեսչություն', // Blockage Diagnostics and Inspection
+                equipment_feature3: 'Մեծ Տրամագծի Խողովակների Մաքրում', // Large Diameter Pipe Cleaning
+                equipment_feature4: 'Ժամանակակից Հատուկ Բեռնատարներ', // Modern Special Trucks
+                section_about_title: 'Ինչու՞ Ընտրել «Կանալ»-ը',
+                about_content: '«Կանալ Մաքրման Ծառայություն»-ը նվիրված է անթերի մաքրությանը։ Մենք հասկանում ենք, որ մաքուր միջավայրը կարևոր է առողջության և արտադրողականության համար։ Մեր թիմը բաղկացած է փորձառու մասնագետներից, ովքեր ապահովում են մանրակրկիտ և հետևողական աշխատանք յուրաքանչյուր անգամ։',
+                section_clients_title: 'Մեր Հաճախորդները',
+                client_desc: 'Մենք հպարտ ենք մեր համագործակցությամբ առաջատար կազմակերպությունների և բիզնեսների հետ։',
+                section_contact_title: 'Կապ Մեզ Հետ',
+                contact_prompt: 'Զանգահարեք կամ լրացրեք ձևը անվճար խորհրդատվություն ստանալու համար։',
+                contact_phone: 'Հեռախոս',
+                contact_email: 'Էլ․ Հասցե',
+                contact_address: 'Գլխավոր Գրասենյակ',
+                contact_placeholder_name: 'Ձեր Անունը',
+                contact_placeholder_email: 'Ձեր Էլ․ Հասցեն',
+                contact_placeholder_message: 'Ձեր Հաղորդագրությունը կամ Ծառայության Մանրամասները',
+                contact_submit: 'Ուղարկել Հայտը',
+                footer_rights: 'Բոլոր իրավունքները պաշտպանված են։',
+            },
+            'RU': {
+                lang_code: 'RU',
+                lang_name: 'Русский',
+                site_title: 'Канал Клининговый Сервис',
+                nav_services: 'Услуги',
+                nav_equipment: 'Наше Оборудование',
+                nav_about: 'О Нас',
+                nav_clients: 'Наши Клиенты',
+                nav_contact: 'Контакты',
+                hero_title: 'Чистота без границ',
+                hero_subtitle: 'Надежный, Быстрый и Качественный Клининг',
+                hero_button: 'Забронировать Сейчас',
+                section_services_title: 'Наши Основные Услуги',
+
+                // --- NEW SERVICES IMPLEMENTED ---
+                service1_title: 'Водоотведение',
+                service1_desc: 'Мы осуществляем услуги по водоотведению благодаря нашей сверх оснащенной технике.',
+                // read_more: 'Читать далее', // REMOVED
+
+                service2_title: 'Устранение засоров',
+                service2_desc: 'Прочистка забитой канализации. С помощью этой сверхмощной машины можно устранить засоры любого типа.',
+                
+                service3_title: 'Диагностика',
+                service3_desc: 'Объем засора определяется с помощью диагностического оборудования.',
+                
+                service4_title: 'Пылесос для улиц (Уборочная машина)',
+                service4_desc: 'Электрические пылесосы предназначены для работ по уборке улиц и тротуаров.',
+                
+                service5_title: 'Вывоз строительного мусора',
+                service5_desc: 'Утилизация строительного мусора больше не проблема.',
+
+                service6_title: 'Чистка канализационных линий и колодцев',
+                service6_desc: 'Мы осуществляем прочистку канализационных линий и колодцев благодаря нашей сверх оснащенной нагнетательной и всасывающей технике.',
+                // --- END NEW SERVICES ---
+
+                section_equipment_title: 'Наше Профессиональное Оборудование',
+                // UPDATED TRANSLATION: Focused on sewer/pipe cleaning
+                equipment_desc: 'Мы специализируемся на прочистке канализации, засоров и доступных участков труб, используя специализированное оборудование. У нас есть высококачественная специализированная техника, специальные грузовики, диагностическое оборудование и многое другое.',
+                equipment_feature1: 'Мощная Гидродинамическая Прочистка', // High-Power Water Jet Cleaning
+                equipment_feature2: 'Диагностика и Инспекция Засоров', // Blockage Diagnostics and Inspection
+                equipment_feature3: 'Очистка Труб Большого Диаметра', // Large Diameter Pipe Cleaning
+                equipment_feature4: 'Современный Автопарк Спецтехники', // Modern Special Trucks
+                section_about_title: 'Почему Выбирают "Канал"',
+                about_content: '"Канал Клининговый Сервис" нацелен на безупречную чистоту. Мы понимаем, что чистая среда важна для здоровья и продуктивности. Наша команда состоит из опытных профессионалов, которые каждый раз обеспечивают тщательную и последовательную работу.',
+                section_clients_title: 'Наши Клиенты',
+                client_desc: 'Мы гордимся нашим сотрудничеством с ведущими организациями и предприятиями.',
+                section_contact_title: 'Контакты',
+                contact_prompt: 'Позвоните или заполните форму для получения бесплатной консультации.',
+                contact_phone: 'Телефон',
+                contact_email: 'Эл. почта',
+                contact_address: 'Главный Офис',
+                contact_placeholder_name: 'Ваше Имя',
+                contact_placeholder_email: 'Ваш Эл. адрес',
+                contact_placeholder_message: 'Ваше Сообщение или Детали Услуги',
+                contact_submit: 'Отправить Заявку',
+                footer_rights: 'Все права защищены.',
+            },
+            'EN': {
+                lang_code: 'EN',
+                lang_name: 'English',
+                site_title: 'Kanal Cleaning Service',
+                nav_services: 'Services',
+                nav_equipment: 'Our Equipment',
+                nav_about: 'About Us',
+                nav_clients: 'Our Clients',
+                nav_contact: 'Contact Us',
+                hero_title: 'Clean power in action',
+                hero_subtitle: 'Reliable, Fast, and High-Quality Cleaning Services',
+                hero_button: 'Book Now',
+                section_services_title: 'Our Core Services',
+
+                // --- NEW SERVICES IMPLEMENTED ---
+                service1_title: 'Water Removal (Dewatering)',
+                service1_desc: 'We provide dewatering services thanks to our super-equipped machinery.',
+                // read_more: 'Read More', // REMOVED
+
+                service2_title: 'Clog Removal (Drain Unclogging)',
+                service2_desc: 'Unclogging of blocked sewers. This super powerful machine can clear any type of clog.',
+                
+                service3_title: 'Diagnostics',
+                service3_desc: 'The extent of the blockage is determined using a diagnostic device.',
+                
+                service4_title: 'Street Sweeper Machine',
+                service4_desc: 'Electric street sweepers are designed for cleaning streets and sidewalks.',
+                
+                service5_title: 'Construction Waste Removal',
+                service5_desc: 'Construction waste disposal is no longer a problem.',
+
+                service6_title: 'Sewer Line and Well Cleaning',
+                service6_desc: 'We perform sewer and well cleaning thanks to our super-equipped blowing and suction machines.',
+                // --- END NEW SERVICES ---
+
+                section_equipment_title: 'Our Professional Equipment',
+                // UPDATED TRANSLATION: Focused on sewer/pipe cleaning
+                equipment_desc: 'We specialize in cleaning sewers, blockages, and accessible pipe areas, using specialized equipment. We have high-grade specialized machinery, special trucks, diagnostic equipment, and much more.',
+                equipment_feature1: 'High-Power Hydro-Jetting & Cleaning',
+                equipment_feature2: 'Blockage Diagnostics and Inspection',
+                equipment_feature3: 'Large Diameter Pipe Clearance',
+                equipment_feature4: 'Modern Fleet of Specialized Trucks',
+                section_about_title: 'Why Choose Kanal',
+                about_content: '"Kanal Cleaning Service" is dedicated to immaculate cleanliness. We understand that a pristine environment is crucial for health and productivity. Our team consists of seasoned professionals who deliver meticulous and consistent results every time.',
+                section_clients_title: 'Our Clients',
+                client_desc: 'We are proud of our partnerships with leading organizations and businesses.',
+                section_contact_title: 'Contact Us',
+                contact_prompt: 'Call or fill out the form for a free consultation.',
+                contact_phone: 'Phone',
+                contact_email: 'Email',
+                contact_address: 'Head Office',
+                contact_placeholder_name: 'Your Name',
+                contact_placeholder_email: 'Your Email Address',
+                contact_placeholder_message: 'Your Message or Service Details',
+                contact_submit: 'Send Request',
+                footer_rights: 'All Rights Reserved.',
+            }
+        };
+
+        const defaultLang = 'AM';
+        // 1. Check localStorage first, otherwise use the default Armenian ('AM')
+        let currentLang = localStorage.getItem('userLang') || defaultLang;
+
+        /**
+         * Updates all data-localize elements with the text for the current language.
+         */
+        function updateContent() {
+            const t = translations[currentLang];
+            // Update the document title
+            document.title = t.site_title;
+
+            document.querySelectorAll('[data-localize]').forEach(element => {
+                const key = element.getAttribute('data-localize');
+                if (t[key]) {
+                    // Handle input placeholders
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = t[key];
+                    } else {
+                        element.textContent = t[key];
+                    }
+                }
+            });
+
+            // Update active language button text
+            const langName = document.getElementById('current-lang-name');
+            if (langName) {
+                langName.textContent = t.lang_name;
+            }
+        }
+
+        /**
+         * Sets the application language and updates the content.
+         * @param {string} langCode - The two-letter language code (e.g., 'AM', 'RU', 'EN').
+         */
+        function setLang(langCode) {
+            if (translations[langCode]) {
+                currentLang = langCode;
+                // 2. Save the selected language to localStorage
+                localStorage.setItem('userLang', langCode);
+                
+                document.documentElement.lang = langCode.toLowerCase();
+                updateContent();
+                // Optionally close the dropdown if open
+                document.getElementById('lang-dropdown').classList.add('hidden');
+            }
+        }
+
+        /**
+         * Toggles the mobile navigation menu.
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /**
+         * Toggles the language dropdown menu.
+         */
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('lang-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Initialize content on load
+        window.onload = () => {
+            // This calls updateContent() using the language loaded from localStorage or the default 'AM'
+            updateContent(); 
+            // Attach event listeners to language links
+            document.querySelectorAll('.lang-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    setLang(e.target.getAttribute('data-lang'));
+                });
+            });
+            // Attach listener for mobile menu button
+            document.getElementById('mobile-menu-button').addEventListener('click', toggleMobileMenu);
+            // Attach listener for language dropdown button
+            document.getElementById('lang-toggle-button').addEventListener('click', toggleLangDropdown);
+
+            // Set dynamic assets on load
+            document.getElementById('hero-bg-image').src = assetConfig.heroImageSrc;
+            document.getElementById('map-iframe').src = assetConfig.mapIframeSrc;
+            
+            // Handle logo display (use image if provided, otherwise default to Lucide icon placeholder)
+            const logoContainer = document.getElementById('logo-container');
+            if (assetConfig.logoImageSrc) {
+                // If a source is provided, use an <img> tag
+                logoContainer.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <img src="${assetConfig.logoImageSrc}" alt="Kanal Logo" class="h-10 w-auto">
+                    </div>
+                `;
+            } else {
+                // Fallback to Lucide icon placeholder if no source provided
+                 logoContainer.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full border-4 border-brand-secondary flex items-center justify-center overflow-hidden">
+                             <i data-lucide="droplets" class="w-6 h-6 text-brand-primary"></i>
+                        </div>
+                        <span class="text-2xl font-black text-brand-dark uppercase tracking-widest">Kanal</span>
+                    </div>
+                 `;
+                 // Re-initialize icons for the newly inserted content
+                 lucide.createIcons();
+            }
+
+            // Set dynamic images for services
+            document.getElementById('service-img-1').src = assetConfig.serviceImageSrc.service1;
+            document.getElementById('service-img-2').src = assetConfig.serviceImageSrc.service2;
+            document.getElementById('service-img-3').src = assetConfig.serviceImageSrc.service3;
+            document.getElementById('service-img-4').src = assetConfig.serviceImageSrc.service4;
+            document.getElementById('service-img-5').src = assetConfig.serviceImageSrc.service5;
+            document.getElementById('service-img-6').src = assetConfig.serviceImageSrc.service6;
+
+            lucide.createIcons();
+        };
+    </script>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white header-shadow">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex-shrink-0">
+                    <!-- Dynamic Logo Container -->
+                    <div id="logo-container">
+                        <!-- Content injected via JavaScript on window.onload -->
+                         <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 rounded-full border-4 border-brand-secondary flex items-center justify-center overflow-hidden">
+                                <i data-lucide="droplets" class="w-6 h-6 text-brand-primary"></i>
+                            </div>
+                            <span class="text-2xl font-black text-brand-dark uppercase tracking-widest">Kanal</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex md:space-x-8 items-center">
+                    <a data-localize="nav_services" href="#services" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium"></a>
+                    <a data-localize="nav_equipment" href="#equipment" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium"></a>
+                    <a data-localize="nav_about" href="#about" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium"></a>
+                    <a data-localize="nav_clients" href="#clients" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium"></a>
+                    
+                    <!-- Call Icon (Added for Desktop) -->
+                    <a href="tel:+37444050056" title="Call Us" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium p-2 rounded-full hover:bg-brand-light">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </a>
+
+                    <a data-localize="nav_contact" href="#contact" class="text-white bg-brand-primary px-4 py-2 rounded-lg hover:bg-opacity-90 transition duration-200 shadow-md font-semibold"></a>
+                    
+                    <!-- Language Switcher (Desktop) -->
+                    <div class="relative inline-block text-left">
+                        <button id="lang-toggle-button" type="button" class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary" aria-expanded="true" aria-haspopup="true">
+                            <span id="current-lang-name">Հայերեն</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 ml-2 -mr-1"></i>
+                        </button>
+                    
+                        <div id="lang-dropdown" class="origin-top-right absolute right-0 mt-2 w-40 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-50">
+                            <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                <a href="#" data-lang="AM" class="lang-link block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-dark" role="menuitem">Հայերեն</a>
+                                <a href="#" data-lang="RU" class="lang-link block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-dark" role="menuitem">Русский</a>
+                                <a href="#" data-lang="EN" class="lang-link block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light hover:text-brand-dark" role="menuitem">English</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <!-- Call Icon (Added for Mobile) -->
+                    <a href="tel:+37444201420" title="Call Us" class="text-brand-dark hover:text-brand-primary transition duration-200 font-medium p-2 rounded-full hover:bg-brand-light mr-2">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </a>
+                    <button id="mobile-menu-button" type="button" class="p-2 rounded-md text-brand-dark hover:text-brand-primary hover:bg-brand-light focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-primary">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a data-localize="nav_services" href="#services" class="data-localize block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light"></a>
+                <a data-localize="nav_equipment" href="#equipment" class="data-localize block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light"></a>
+                <a data-localize="nav_about" href="#about" class="data-localize block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light"></a>
+                <a data-localize="nav_clients" href="#clients" class="data-localize block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light"></a>
+                <a data-localize="nav_contact" href="#contact" class="data-localize block px-3 py-2 rounded-md text-base font-medium text-white bg-brand-primary"></a>
+                
+                <!-- Language Switcher (Mobile) -->
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="px-3 py-2 text-sm font-semibold text-gray-500">Language:</p>
+                    <a href="#" data-lang="AM" class="lang-link block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light">Հայերեն</a>
+                    <a href="#" data-lang="RU" class="lang-link block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light">Русский</a>
+                    <a href="#" data-lang="EN" class="lang-link block px-3 py-2 rounded-md text-base font-medium text-brand-dark hover:bg-brand-light">English</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative bg-brand-dark text-white pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+            <!-- Image Layer (Uses assetConfig.heroImageSrc) -->
+            <img id="hero-bg-image" 
+                 src="" 
+                 alt="Professional Cleaning Service Background"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x800/222222/66C3E2?text=IMAGE+LOAD+ERROR'"
+            >
+            
+            <!-- Dark Overlay for text readability -->
+            <div class="absolute inset-0 bg-brand-dark bg-opacity-70"></div> 
+
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 data-localize="hero_title" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight"></h1>
+                <p data-localize="hero_subtitle" class="text-lg sm:text-xl lg:text-2xl font-light mb-8 text-gray-300 max-w-3xl mx-auto"></p>
+                <a data-localize="hero_button" href="#contact" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-brand-primary hover:bg-opacity-90 transition duration-300 transform hover:scale-105"></a>
+            </div>
+        </section>
+
+        <!-- Our Services Section -->
+        <section id="services" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 data-localize="section_services_title" class="text-3xl md:text-4xl font-bold text-center mb-12 text-brand-dark relative after:content-[''] after:block after:w-16 after:h-1 after:bg-brand-primary after:mx-auto after:mt-3"></h2>
+                
+                <!-- Updated Grid to fit 6 services (2 columns on MD, 3 on LG) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Service 1: Ջրահեռացում (Water Removal) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-1" src="" alt="Service Image 1 - Water Removal" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service1_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service1_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2: Խցանումների բացում (Clog Removal) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-2" src="" alt="Service Image 2 - Clog Removal" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service2_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service2_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Դիագնոստիկա (Diagnostics) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-3" src="" alt="Service Image 3 - Diagnostics" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service3_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service3_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+                    
+                    <!-- Service 4: Փոշեկուլ մեքենա (Street Sweeper Machine) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-4" src="" alt="Service Image 4 - Street Sweeper" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service4_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service4_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+                    
+                    <!-- Service 5: Շինարարական աղբի տեղափոխում (Construction Waste Removal) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-5" src="" alt="Service Image 5 - Waste Removal" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service5_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service5_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+                    
+                    <!-- Service 6: Կոյուղագծերի և հորերի մաքրում (Sewer Line and Well Cleaning) -->
+                    <div class="bg-brand-light rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border-t-4 border-brand-primary">
+                        <!-- Image using dynamic SRC -->
+                        <img id="service-img-6" src="" alt="Service Image 6 - Sewer Cleaning" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 data-localize="service6_title" class="text-xl font-semibold mb-2 text-brand-dark"></h3>
+                            <p data-localize="service6_desc" class="text-gray-600 mb-4"></p>
+                            <!-- Removed 'Կարդալ ավելին' (Read More) link -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Equipment Section (Renamed from #truck) -->
+        <section id="equipment" class="py-16 md:py-24 bg-brand-light">
+            <div class="container mx-auto px-4">
+                <h2 data-localize="section_equipment_title" class="text-3xl md:text-4xl font-bold text-center mb-12 text-brand-dark relative after:content-[''] after:block after:w-16 after:h-1 after:bg-brand-primary after:mx-auto after:mt-3"></h2>
+                
+                <div class="flex flex-col lg:flex-row items-center max-w-6xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                    <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-8">
+                        <p data-localize="equipment_desc" class="text-lg text-gray-700 leading-relaxed mb-6"></p>
+                        <ul class="space-y-3 text-gray-700">
+                            <!-- Localization keys updated for cleaning features -->
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-brand-primary mr-2"></i> <span data-localize="equipment_feature1"></span></li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-brand-primary mr-2"></i> <span data-localize="equipment_feature2"></span></li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-brand-primary mr-2"></i> <span data-localize="equipment_feature3"></span></li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-brand-primary mr-2"></i> <span data-localize="equipment_feature4"></span></li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <!-- Image Suggestion: Professional cleaning equipment -->
+                        <img src="kanalpark.png" 
+                             alt="Professional sewer cleaning equipment photo" 
+                             class="rounded-lg shadow-xl w-full h-auto object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Us Section -->
+        <section id="about" class="py-16 md:py-24 bg-brand-dark text-white">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 data-localize="section_about_title" class="text-3xl md:text-4xl font-bold text-center mb-12 relative after:content-[''] after:block after:w-16 after:h-1 after:bg-brand-primary after:mx-auto after:mt-3"></h2>
+                
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl">
+                    <p data-localize="about_content" class="text-lg leading-relaxed text-gray-300"></p>
+                </div>
+                <div class="text-center mt-12">
+                     <a data-localize="hero_button" href="#services" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-brand-primary hover:bg-opacity-90 transition duration-300 transform hover:scale-105"></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Clients Section (Renamed from #partners) (Auto-Scrolling) -->
+        <section id="clients" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 data-localize="section_clients_title" class="text-3xl md:text-4xl font-bold text-center mb-4 text-brand-dark relative after:content-[''] after:block after:w-16 after:h-1 after:bg-brand-primary after:mx-auto after:mt-3"></h2>
+                <p data-localize="client_desc" class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12"></p>
+            </div>
+
+            <!-- Scrolling Logos Container -->
+            <div class="relative overflow-hidden py-4 bg-brand-light shadow-inner">
+                <div class="logo-track">
+                    <!-- Duplicate the logo-slide content to ensure seamless loop -->
+                    <div class="logo-slide">
+                        <div class="logo-item">
+                          <img src="assue_logo_am.png" alt="Client A Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="evolution_logo.svg" alt="Business Z Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="grand_candy_logo_new.png" alt="Corp X Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="use-yerevan-seal3.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="zvartnots_new.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="nairi_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="karen-demirchyan-complex-logo-9C83230E98-seeklogo.com_.webp" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="City_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="hovnanyan_international.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="MIKLOGOPNG.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="slavmed_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="logo_text_arm.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="Arm-1.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                      </div>
+                      
+                      <div class="logo-slide">
+                        <div class="logo-item">
+                          <img src="assue_logo_am.png" alt="Client A Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="evolution_logo.svg" alt="Business Z Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="grand_candy_logo_new.png" alt="Corp X Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="use-yerevan-seal3.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="zvartnots_new.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="nairi_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="karen-demirchyan-complex-logo-9C83230E98-seeklogo.com_.webp" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="City_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="hovnanyan_international.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="MIKLOGOPNG.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="slavmed_logo.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="logo_text_arm.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                        <div class="logo-item">
+                          <img src="Arm-1.png" alt="Office M Logo" class="h-12 object-contain">
+                        </div>
+                      </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="py-16 md:py-24 bg-brand-light">
+            <div class="container mx-auto px-4">
+                <h2 data-localize="section_contact_title" class="text-3xl md:text-4xl font-bold text-center mb-4 text-brand-dark relative after:content-[''] after:block after:w-16 after:h-1 after:bg-brand-primary after:mx-auto after:mt-3"></h2>
+                <p data-localize="contact_prompt" class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-12"></p>
+
+                <div class="flex flex-wrap -mx-4">
+                    <!-- Contact Form -->
+                    <div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0">
+                        <form class="bg-white p-8 rounded-xl shadow-2xl">
+                            <div class="mb-4">
+                                <label for="name" class="sr-only">Name</label>
+                                <input data-localize="contact_placeholder_name" type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary" placeholder="">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="sr-only">Email</label>
+                                <input data-localize="contact_placeholder_email" type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary" placeholder="">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="sr-only">Message</label>
+                                <textarea data-localize="contact_placeholder_message" id="message" name="message" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary" placeholder=""></textarea>
+                            </div>
+                            <button data-localize="contact_submit" type="submit" class="w-full bg-brand-primary text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition duration-300 shadow-md"></button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="w-full lg:w-1/2 px-4">
+                        <div class="bg-brand-dark p-8 rounded-xl shadow-2xl text-white h-full">
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <i data-lucide="phone" class="w-6 h-6 text-brand-primary mr-4 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p data-localize="contact_phone" class="font-semibold text-gray-300 uppercase tracking-wider text-sm"></p>
+                                        <p class="text-lg">+374 44 05 00 56</p>
+                                        <p class="text-lg">+374 33 05 00 56</p>
+                                        <p class="text-lg">+374 11 55 00 56</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="mail" class="w-6 h-6 text-brand-primary mr-4 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p data-localize="contact_email" class="font-semibold text-gray-300 uppercase tracking-wider text-sm"></p>
+                                        <p class="text-lg">kanalservicearm@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-brand-primary mr-4 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <p data-localize="contact_address" class="font-semibold text-gray-300 uppercase tracking-wider text-sm"></p>
+                                        <p class="text-lg">Yerevan, Armenia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Map Placeholder (Uses assetConfig.mapIframeSrc) -->
+                            <div class="mt-8 h-40 rounded-lg overflow-hidden">
+                                <iframe
+                                id="map-iframe"
+                                width="100%"
+                                height="100%"
+                                style="border:0"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="" 
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark py-8">
+        <div class="container mx-auto px-4 text-center text-gray-400">
+          <p>&copy; <span id="current-year"></span> Kanal Cleaning Service. <span data-localize="footer_rights"></span></p>
+      
+          <div class="mt-4 flex justify-center space-x-4">
+            <!-- Social Media links are kept generic -->
+            <a href="#" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="facebook" class="w-5 h-5 hover:text-brand-primary transition duration-200 cursor-pointer"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="instagram" class="w-5 h-5 hover:text-brand-primary transition duration-200 cursor-pointer"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+    <!-- Initialize Lucide icons and current year -->
+    <script>
+        // Note: lucide.createIcons() is now also called inside window.onload to ensure dynamic content is rendered.
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
